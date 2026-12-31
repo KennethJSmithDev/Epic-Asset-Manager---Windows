@@ -417,7 +417,7 @@ fn extract(
                 continue;
             }
         }
-        if (*file.name()).ends_with('/') {
+        if file.is_dir() {
             if let Err(e) = fs::create_dir_all(&file_target) {
                 error!("Unable to create directory {:?}: {}", file_target, e);
                 continue;

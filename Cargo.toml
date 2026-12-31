@@ -23,7 +23,7 @@ fs2 = "0.4.3"
 gtk4 = { version = "0.10", features = ["v4_12"] }
 gtk-macros = "0.3"
 html2pango = "0.6"
-libsqlite3-sys = { version = "0.25.2", features = ["bundled"] }
+libsqlite3-sys = { version = "0.40", features = ["bundled"] }
 log = "0.4"
 once_cell = "1.8"
 opener = "0.7.2"
@@ -46,7 +46,11 @@ open = "5.0.0"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = "0.12"
-gettext-rs = { version = "0.7", features = ["gettext-system"] }
+gettext-rs = { version = "0.9", features = ["gettext-system"] }
 ghregistry = "^0.2"
 secret-service = { version = "5", features = ["crypto-rust"] }
 zbus = { version = "5", features = ["tokio"] }
+
+[patch.crates-io]
+html2pango = { path = "vendor/html2pango" }
+ghregistry = { path = "vendor/ghregistry" }
