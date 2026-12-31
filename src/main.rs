@@ -79,6 +79,12 @@ fn find_resources_file() -> PathBuf {
 }
 
 fn main() {
+    // SAFETY: initialize the process locale before the logger, GTK, or any application threads.
+    #[cfg(target_os = "linux")]
+    unsafe {
+        setlocale(LocaleCategory::LcAll, "");
+    }
+
     let default_filter = "warn,epic_asset_manager=debug";
     env_logger::Builder::from_env(Env::default().filter_or("EAM_LOG", default_filter))
         .format(|buf, record| {
@@ -95,7 +101,6 @@ fn main() {
     // Prepare i18n
     #[cfg(target_os = "linux")]
     {
-        setlocale(LocaleCategory::LcAll, "");
         bindtextdomain(GETTEXT_PACKAGE, LOCALEDIR).unwrap();
         textdomain(GETTEXT_PACKAGE).unwrap();
     }
